@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c32">
+  <meta name="description" content="Baca Al-Qur'an digital, temukan surah dan ayat, serta simpan bookmark bacaan Anda.">
+  <title>Al-Qur'an Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Al-Qur'an Digital - halaman utama">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M24 10c-5-3-10-3-16-1v25c6-2 11-2 16 1 5-3 10-3 16-1V9c-6-2-11-2-16 1Z"></path>
+            <path d="M24 10v25M12 15c3-.5 6-.2 9 1M12 20c3-.5 6-.2 9 1M27 16c3-1.2 6-1.5 9-1M27 21c3-1.2 6-1.5 9-1"></path>
+          </svg>
+        </span>
+        <span class="brand-name"><strong>Al-Qur'an</strong> Digital</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#surah">Surah</a>
+        <a href="#doa">Doa</a>
+        <a href="#bacaan">Bacaan</a>
+        <a href="#bookmark">Bookmark</a>
+      </div>
+
+      <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.5"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="utama">
+    <section class="hero" id="beranda" aria-labelledby="judulUtama">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <p class="eyebrow"><span class="eyebrow-line"></span> بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <h1 id="judulUtama">Temukan Kedamaian dalam <em>Al-Qur'an</em></h1>
+        <p class="hero-copy">Baca, pahami, dan simpan ayat pilihan Anda setiap hari.</p>
+
+        <form class="search-form" id="searchForm" role="search" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <label class="sr-only" for="searchInput">Cari surah atau ayat</label>
+          <input id="searchInput" name="q" type="search" placeholder="Cari surah, ayat, atau kata dalam terjemahan..." aria-controls="searchResults">
+          <button type="submit">Cari <span aria-hidden="true">→</span></button>
+          <div class="search-results" id="searchResults" role="listbox" hidden></div>
+        </form>
+
+        <p class="search-hint">
+          Contoh: <button class="text-button" type="button" data-search="Al-Fatihah">Al-Fatihah</button>,
+          <button class="text-button" type="button" data-search="2:255">Ayat Kursi</button>,
+          <button class="text-button" type="button" data-search="1:1">Surah 1:1</button>
+        </p>
+        <div class="hero-ornament" aria-hidden="true">✦</div>
+      </div>
+
+      <div class="hero-bottom container" aria-label="Ringkasan Al-Qur'an">
+        <div><strong id="surahCount">114</strong><span>Surah</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong id="ayahCount">6.236</strong><span>Ayat</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong>30</strong><span>Juz</span></div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="headingTerakhir">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">LANJUTKAN BACAAN</p>
+          <h2 id="headingTerakhir">Terakhir Dibaca</h2>
+        </div>
+      </div>
+      <div class="recent-card">
+        <span class="recent-icon" aria-hidden="true">۞</span>
+        <div class="recent-info">
+          <span class="recent-label">BACAAN TERAKHIR</span>
+          <h3 id="recentTitle">Pilih surah untuk memulai</h3>
+          <p id="recentMeta">Bacaan terakhir Anda akan muncul di sini.</p>
+        </div>
+        <button class="round-arrow" id="resumeReading" type="button" aria-label="Lanjutkan bacaan" disabled>→</button>
+      </div>
+    </section>
+
+    <section class="popular-section section container" aria-labelledby="headingPopuler">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">BACAAN POPULER</p>
+          <h2 id="headingPopuler">Surah Pilihan</h2>
+        </div>
+      </div>
+      <div class="popular-grid" id="popularSurahs" aria-live="polite"></div>
+    </section>
+
+    <section class="directory-section" id="surah" aria-labelledby="headingSurah">
+      <div class="container">
+        <div class="section-heading directory-heading">
+          <div>
+            <p class="section-kicker">JELAJAHI AL-QUR'AN</p>
+            <h2 id="headingSurah">Daftar Surah</h2>
+          </div>
+          <label class="directory-filter" for="surahFilter">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <span class="sr-only">Cari dalam daftar surah</span>
+            <input id="surahFilter" type="search" placeholder="Cari nama surah...">
+          </label>
+        </div>
+        <div class="surah-grid" id="surahList" aria-live="polite"></div>
+        <p class="empty-state" id="emptySurahs" hidden>Tidak ada surah yang cocok.</p>
+      </div>
+    </section>
+
+    <section class="doa-section container" id="doa" aria-labelledby="headingDoa">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">BACAAN DZIKIR DAN PERMOHONAN</p>
+          <h2 id="headingDoa">Kumpulan Doa</h2>
+        </div>
+        <p class="doa-intro">Pilih kategori untuk membaca doa dari Al-Qur'an, hadis, ibadah, dan kehidupan sehari-hari.</p>
+      </div>
+      <div class="doa-panel" id="doaPanel" aria-live="polite"></div>
+    </section>
+
+    <section class="reader-section container" id="bacaan" aria-labelledby="readerSurahName" hidden>
+      <div class="reader-heading">
+        <div>
+          <p class="section-kicker">BACAAN AL-QUR'AN</p>
+          <h2 id="readerSurahName">Surah</h2>
+          <p class="reader-meta" id="readerSurahMeta"></p>
+        </div>
+        <div class="reader-controls" aria-label="Pengaturan ukuran huruf Arab">
+          <button class="size-button" id="decreaseArabic" type="button" aria-label="Perkecil teks Arab">A−</button>
+          <input id="arabicSize" type="range" min="28" max="56" step="2" value="38" aria-label="Ukuran huruf Arab">
+          <button class="size-button" id="increaseArabic" type="button" aria-label="Perbesar teks Arab">A+</button>
+        </div>
+      </div>
+      <p class="bismillah" id="bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <div id="verseList" aria-live="polite"></div>
+
+      <nav class="reader-navigation" aria-label="Navigasi surah dan ayat">
+        <button class="outline-button" id="previousSurah" type="button">← Surah sebelumnya</button>
+        <div class="ayah-navigation">
+          <button class="outline-button" id="previousAyah" type="button" aria-label="Ayat sebelumnya">←</button>
+          <span id="currentAyahLabel">Ayat 1 dari 1</span>
+          <button class="outline-button" id="nextAyah" type="button" aria-label="Ayat berikutnya">→</button>
+        </div>
+        <button class="outline-button" id="nextSurah" type="button">Surah berikutnya →</button>
+      </nav>
+    </section>
+
+    <section class="bookmarks-section container" id="bookmark" aria-labelledby="headingBookmark">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SIMPAN UNTUK DIBACA KEMBALI</p>
+          <h2 id="headingBookmark">Bookmark Ayat</h2>
+        </div>
+      </div>
+      <div class="bookmark-list" id="bookmarkList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <a class="brand footer-brand" href="#beranda" aria-label="Kembali ke atas halaman">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M24 10c-5-3-10-3-16-1v25c6-2 11-2 16 1 5-3 10-3 16-1V9c-6-2-11-2-16 1Z"></path>
+            <path d="M24 10v25M12 15c3-.5 6-.2 9 1M12 20c3-.5 6-.2 9 1M27 16c3-1.2 6-1.5 9-1M27 21c3-1.2 6-1.5 9-1"></path>
+          </svg>
+        </span>
+        <span class="brand-name"><strong>Al-Qur'an</strong> Digital</span>
+      </a>
+      <p>"Sesungguhnya hanya kepada Allah segala urusan kembali."</p>
+      <span class="footer-source">Teks &amp; terjemahan melalui API tepercaya</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
